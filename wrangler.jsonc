@@ -1,0 +1,24 @@
+{
+  // One Worker per site. Workers Builds runs `npm run build` then deploys this.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sadmachine",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  "vars": {
+    "CANONICAL_HOST": "sadmachine.co.uk"
+  },
+  // Go-live: uncomment once the Cloudflare zone is active and the old 20i A/AAAA records are gone.
+  // "routes": [
+  //   { "pattern": "sadmachine.co.uk", "custom_domain": true },
+  //   { "pattern": "www.sadmachine.co.uk", "custom_domain": true }
+  // ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

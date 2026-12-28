@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+---
+<article class="post">
+  <h1>{{ title }}</h1>
+  {{ content | safe }}
+  {% if topics and topics.length %}
+  <p class="tagged">Tagged {% for t in topics %}<a href="/tag/{{ t | slugify }}/" rel="tag">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+  {% if comments %}
+  <section class="comments">
+    <h2>{{ "One Response" if comments.length == 1 else "Responses" }}</h2>
+    {% for c in comments %}
+    <div class="comment"><p><strong>{{ c.name }}</strong> <small>{{ c.date }}</small></p><p>{{ c.text }}</p></div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</article>

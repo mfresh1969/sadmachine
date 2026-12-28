@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.archives
+  size: 1
+  alias: archive
+  addAllPagesToCollections: true
+permalink: "{{ archive.url }}"
+eleventyComputed:
+  title: "{{ archive.name }}"
+  description: "Posts about {{ archive.name }} on Sad Machine."
+---
+<div class="post">
+  <h1>{{ archive.label }}: {{ archive.name }}</h1>
+  {% for post in archive.posts %}{% set im = images[post.data.image] %}
+  <article class="entry">
+    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+    <a href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="/assets/img/{{ post.data.image }}.webp" alt="" width="{{ im.width }}" height="{{ im.height }}" loading="lazy"></a>
+    <p>{{ post.data.excerpt }}</p>
+  </article>
+  {% endfor %}
+</div>

@@ -1,0 +1,11 @@
+<div class="cards">
+{% for post in collections.posts | limit(6) %}{% set im = images[post.data.image] %}
+<article class="card">
+<a class="card__img" href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="/assets/img/{{ post.data.image }}.webp" alt="" width="{{ im.width }}" height="{{ im.height }}" loading="lazy"></a>
+<h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+<p class="card__date">{{ post.date | ukDate }}</p>
+<p>{{ post.data.excerpt | words(20) }}</p>
+<p><a class="more" href="{{ post.url }}" aria-label="Read more about {{ post.data.title }}">Read More »</a></p>
+</article>
+{% endfor %}
+</div>

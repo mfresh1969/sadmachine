@@ -1,0 +1,16 @@
+# Old WordPress URLs -> new homes (301). Exact rules first, wildcards last.
+/sample-page        /             301
+/sample-page/       /             301
+/page/2             /             301
+/page/2/            /             301
+/2025               /             301
+/2025/              /             301
+/2025/page/2/       /             301
+/feed               /feed.xml     301
+/feed/              /feed.xml     301
+/comments/feed/     /feed.xml     301
+/wp-login.php       /             301
+/xmlrpc.php         /             301
+/wp-sitemap.xml     /sitemap.xml  301
+/author/*           /             301
+/wp-admin/*         /             301

@@ -1,0 +1,12 @@
+{
+  "name": "SadMachine",
+  "url": "https://sadmachine.co.uk",
+  "lang": "en-GB",
+  "description": "A hub for Sad Machine gigs, the bands Baggio, Big Oil, nudista, Kitty Fitz and hotmail, and bios and features written for artists.",
+  "nav": [
+    { "label": "Sad Machine", "url": "/sad-machine-2/" },
+    { "label": "Baggio", "url": "/baggio/" },
+    { "label": "Big Oil", "url": "/big-oil/" },
+    { "label": "hotmail", "url": "/hotmail/" }
+  ]
+}

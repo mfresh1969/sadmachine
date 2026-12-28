@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set pageTitle = site.name if page.url == "/" else (title + " – " + site.name) %}
+  {% set shareImage = "/assets/img/" + (image + ".webp" if image else "share.jpg") %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <meta property="og:type" content="{{ 'article' if excerpt else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:image" content="{{ shareImage | absoluteUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="home" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+    <nav aria-label="Main menu">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
+      <label for="nav-toggle"><span aria-hidden="true">☰</span></label>
+      <ul>
+        {% for item in site.nav %}<li><a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+    {{ content | safe }}
+  </main>
+</body>
+</html>
