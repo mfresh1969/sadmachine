@@ -14,11 +14,10 @@
   "vars": {
     "CANONICAL_HOST": "sadmachine.co.uk"
   },
-  // Go-live: uncomment once the Cloudflare zone is active and the old 20i A/AAAA records are gone.
-  // "routes": [
-  //   { "pattern": "sadmachine.co.uk", "custom_domain": true },
-  //   { "pattern": "www.sadmachine.co.uk", "custom_domain": true }
-  // ],
+  "routes": [
+    { "pattern": "sadmachine.co.uk", "custom_domain": true },
+    { "pattern": "www.sadmachine.co.uk", "custom_domain": true }
+  ],
   "workers_dev": true,
   "observability": { "enabled": true }
 }

@@ -25,11 +25,8 @@ npm start            # 11ty only, http://localhost:8080
 npm run preview      # 11ty + Worker, http://localhost:8787
 ```
 
-## Go-live
+## Status
 
-1. Change the nameservers to the Cloudflare pair and wait for the zone to become active.
-2. Delete the old 20i A/AAAA records at `@`, `www` and `*` (keep the MX, SPF, DMARC and mail records).
-3. Uncomment `routes` in `wrangler.jsonc` and push.
-4. Turn on Always Use HTTPS, then check pages, redirects and mail records.
+Live on Cloudflare since 28 December 2026. The domain's DNS is in the MediaFresh Cloudflare account; its email stays on 20i.
 
 There is no contact form, and post comments are closed (the one existing comment is kept).
